@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иван и Татьяна — Приглашение на свадьбу</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #FAF8F5;
+            --bg-card: #FFFFFF;
+            --text-dark: #2C2926;
+            --text-muted: #6E675F;
+            --accent: #9E8267;
+            --border: #E6DFD5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Первый экран */
+        header {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(44px, 8vw, 76px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .ampersand {
+            font-style: italic;
+            color: var(--accent);
+            display: block;
+            font-size: 0.7em;
+            margin: 4px 0;
+        }
+
+        .date-badge {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            letter-spacing: 2px;
+            margin-top: 16px;
+            padding: 10px 28px;
+            border-top: 1px solid var(--accent);
+            border-bottom: 1px solid var(--accent);
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 70px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 38px;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        p.lead {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 30px;
+        }
+
+        /* Таймер */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .time-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 18px 22px;
+            min-width: 95px;
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            line-height: 1;
+            color: var(--accent);
+        }
+
+        .time-box small {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Программа дня */
+        .timeline {
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 24px;
+            padding: 18px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--accent);
+            min-width: 65px;
+        }
+
+        .event h3 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .event p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Место проведения */
+        .location-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 36px 24px;
+            margin-top: 20px;
+        }
+
+        .map-placeholder {
+            margin-top: 24px;
+            width: 100%;
+            height: 300px;
+            background: #EFECE6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border: 1px solid var(--border);
+        }
+
+        /* Дресс-код */
+        .palette {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .swatch {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+        }
+
+        /* Блок под Яндекс Форму */
+        .rsvp-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px 20px;
+            margin-top: 20px;
+        }
+
+        .yandex-form-slot {
+            width: 100%;
+            min-height: 450px;
+            border: 1px dashed var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: var(--text-muted);
+            background: #FCFBF9;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 32px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="subtitle">Приглашение на свадьбу</div>
+        <h1>
+            Иван
+            <span class="ampersand">&amp;</span>
+            Татьяна
+        </h1>
+        <div class="date-badge">7 августа 2027 • 12:00</div>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Дорогие родные и друзья!</h2>
+            <p class="lead">
+                Совсем скоро наступит день, который станет началом нашей семейной истории. 
+                Мы будем счастливы разделить этот особенный праздник в кругу самых близких людей.
+            </p>
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>дней</small></div>
+                <div class="time-box"><span id="hours">00</span><small>часов</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>минут</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>секунд</small></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Программа дня</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">12:00</div>
+                    <div class="event">
+                        <h3>Сбор гостей и регистрация</h3>
+                        <p>Укажите название ЗАГСа или площадки для выездной церемонии</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">14:00</div>
+                    <div class="event">
+                        <h3>Прогулка и фотосессия</h3>
+                        <p>Легкий фуршет и памятные снимки с гостями</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">16:30</div>
+                    <div class="event">
+                        <h3>Праздничный банкет</h3>
+                        <p>Ужин, поздравления, танцы и свадебный торт</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Место проведения</h2>
+            <div class="location-card">
+                <h3>Название банкетного зала / ресторана</h3>
+                <p class="lead" style="margin-bottom: 10px;">г. Ваш город, ул. Примерная, д. 1</p>
+                
+                <!-- СЮДА МОЖНО ВСТАВИТЬ IFRAME КАРТЫ ИЗ ЯНДЕКС.КАРТ -->
+                <div class="map-placeholder">
+                    Место для интерактивной карты (вставьте код виджета из Яндекс Карт)
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Дресс-код</h2>
+            <p class="lead">
+                Нам будет очень приятно, если при выборе нарядов вы поддержите цветовую гамму нашей свадьбы.
+            </p>
+            <div class="palette">
+                <div class="swatch" style="background-color: #EFECE6;" title="Молочный"></div>
+                <div class="swatch" style="background-color: #D8C8B8;" title="Шампань"></div>
+                <div class="swatch" style="background-color: #9E8267;" title="Теплый песочный"></div>
+                <div class="swatch" style="background-color: #5C534A;" title="Кофейный"></div>
+                <div class="swatch" style="background-color: #2C2926;" title="Графит"></div>
+            </div>
+        </section>
+
+        <section id="rsvp">
+            <h2>Подтверждение присутствия</h2>
+            <p class="lead">
+                Пожалуйста, заполните небольшую анкету до 20 июля, чтобы мы могли учесть ваши пожелания при организации праздника.
+            </p>
+            
+            <div class="rsvp-container">
+                <!-- ========================================================= -->
+                <!-- НАЧАЛО БЛОКА ДЛЯ ЯНДЕКС ФОРМЫ                             -->
+                <!-- Удалите div ниже и вставьте сюда код <iframe> из Яндекса  -->
+                <!-- ========================================================= -->
+                <div class="yandex-form-slot">
+                    <p><strong>Здесь будет ваша Яндекс Форма</strong></p>
+                    <p style="font-size: 13px; margin-top: 8px; max-width: 420px;">
+                        Скопируйте код для вставки на сайт (iframe) в настройках вашей Яндекс Формы и вставьте его вместо этого блока.
+                    </p>
+                    <!-- Либо используйте эту кнопку, если хотите открывать форму в новом окне: -->
+                    <a href="https://yandex.ru" target="_blank" class="btn">Открыть анкету гостя</a>
+                </div>
+                <!-- ========================================================= -->
+                <!-- КОНЕЦ БЛОКА ДЛЯ ЯНДЕКС ФОРМЫ                              -->
+                <!-- ========================================================= -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        С любовью, Иван и Татьяна • 07.08.2027
+    </footer>
+
+    <script>
+        // Укажите нужный год, месяц и время в формате ГГГГ-ММ-ДДTЧЧ:ММ:СС
+        const weddingDate = new Date('2027-08-07T12:00:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<p class="serif" style="font-size: 26px;">Этот счастливый день настал!</p>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
